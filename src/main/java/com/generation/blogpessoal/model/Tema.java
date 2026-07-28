@@ -25,7 +25,7 @@ public class Tema {
 	private Long id;
 
 	@NotBlank(message = "O Atributo Descrição é obrigatório")
-	@Size(max = 255, message = "O atributo Descrição deve ter no máximo 255 caracteres")
+	@Size(max = 255, message = "O atributo descricao deve ter no máximo 255 caracteres")
 	@Column(length = 255)
 	private String descricao;
 	
@@ -33,6 +33,14 @@ public class Tema {
 	@JsonIgnoreProperties(value = "tema", allowSetters = true)
 	private List<Postagem> postagem;
 	
+	public List<Postagem> getPostagem() {
+		return postagem;
+	}
+
+	public void setPostagem(List<Postagem> postagem) {
+		this.postagem = postagem;
+	}
+
 	public Long getId() {
 		return this.id;
 	}
@@ -49,12 +57,4 @@ public class Tema {
 		this.descricao = descricao;
 	}
 
-	public List<Postagem> getPostagem() {
-		return postagem;
-	}
-
-	public void setPostagem(List<Postagem> postagem) {
-		this.postagem = postagem;
-	}
-	
 }

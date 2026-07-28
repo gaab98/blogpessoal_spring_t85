@@ -47,7 +47,7 @@ public class PostagemController {
 		return postagemRepository.findById(id)
 				.map(resposta -> ResponseEntity.ok(resposta))
 				.orElse(ResponseEntity.notFound().build());
-
+		
 		// SELECT * FROM tb_postagens WHERE id = ?;
 	}
 	
@@ -67,25 +67,26 @@ public class PostagemController {
 			
 			return ResponseEntity.status(HttpStatus.CREATED)
 					.body(postagemRepository.save(postagem));
+		
+			// INSERT INTO tb_postagens(titulo, texto) VALUES(?, ?);
 		}
 		
-		throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Tema não existe!", null);
+		throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "O Tema não existe!", null);
 	}
-		
-		//INSERT INTO tb_postagens(titulo, texto) VALUES(?, ?);
 	
 	@PutMapping
 	public ResponseEntity<Postagem> put(@Valid @RequestBody Postagem postagem){
-		if (postagemRepository.existsById(postagem.getId())) {
-			
-			if (temaRepository.existsById(postagem.getTema().getId()))
-				return ResponseEntity.status(HttpStatus.OK)
-						.body(postagemRepository.save(postagem));
-			
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Tema não existe!", null);
-		}
 		
-		//UPDATE tb_postagens SET titulo = ?, texto = ? WHERE id = ?;
+		if(postagemRepository.existsById(postagem.getId())) {
+			
+			if (temaRepository.existsById(postagem.getTema().getId())) {
+				return ResponseEntity.ok(postagemRepository.save(postagem));
+				// UPDATE tb_postagens SET titulo = ?, texto = ? WHERE id = ?;
+			}
+			
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "O Tema não existe!", null);
+			
+		}
 		
 		return ResponseEntity.notFound().build();
 	}
@@ -96,11 +97,11 @@ public class PostagemController {
 		
 		Optional<Postagem> postagem = postagemRepository.findById(id);
 		
-		if (postagem.isEmpty())
+		if(postagem.isEmpty())
 			throw new ResponseStatusException(HttpStatus.NOT_FOUND);
 		
 		postagemRepository.deleteById(id);
-
+		
 		// DELETE FROM tb_postagens WHERE id = ?;
 	}
 }
